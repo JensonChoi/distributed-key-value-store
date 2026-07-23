@@ -1,0 +1,33 @@
+[cluster]
+id = "compose-demo"
+
+[node]
+id = "n1"
+listen_host = "0.0.0.0"
+
+[nodes]
+n1 = "http://n1:8000"
+n2 = "http://n2:8000"
+n3 = "http://n3:8000"
+n4 = "http://n4:8000"
+n5 = "http://n5:8000"
+
+[shards]
+0 = ["n1", "n2", "n3"]
+1 = ["n2", "n3", "n4"]
+2 = ["n3", "n4", "n5"]
+3 = ["n4", "n5", "n1"]
+4 = ["n5", "n1", "n2"]
+5 = ["n1", "n3", "n5"]
+
+[storage]
+root = "/data"
+snapshot_entries = 10000
+snapshot_bytes = 67108864
+
+[timing]
+heartbeat_ms = 100
+election_min_ms = 500
+election_max_ms = 900
+rpc_timeout_ms = 300
+operation_timeout_ms = 5000

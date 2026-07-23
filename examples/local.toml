@@ -1,0 +1,30 @@
+[cluster]
+id = "local-demo"
+
+[node]
+id = "n1"
+listen_host = "127.0.0.1"
+test_mode = true
+
+[nodes]
+n1 = "http://127.0.0.1:8101"
+n2 = "http://127.0.0.1:8102"
+n3 = "http://127.0.0.1:8103"
+
+[shards]
+0 = ["n1", "n2", "n3"]
+1 = ["n2", "n3", "n1"]
+2 = ["n3", "n1", "n2"]
+3 = ["n1", "n3", "n2"]
+
+[storage]
+root = "data"
+snapshot_entries = 10000
+snapshot_bytes = 67108864
+
+[timing]
+heartbeat_ms = 100
+election_min_ms = 500
+election_max_ms = 900
+rpc_timeout_ms = 300
+operation_timeout_ms = 5000

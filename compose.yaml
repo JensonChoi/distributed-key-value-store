@@ -1,0 +1,43 @@
+services:
+  n1: &node
+    build: .
+    command: ["--config", "/app/examples/docker.toml", "--node-id", "n1"]
+    volumes:
+      - ./examples:/app/examples:ro
+      - n1-data:/data/n1
+    ports: ["8201:8000"]
+  n2:
+    <<: *node
+    command: ["--config", "/app/examples/docker.toml", "--node-id", "n2"]
+    volumes:
+      - ./examples:/app/examples:ro
+      - n2-data:/data/n2
+    ports: ["8202:8000"]
+  n3:
+    <<: *node
+    command: ["--config", "/app/examples/docker.toml", "--node-id", "n3"]
+    volumes:
+      - ./examples:/app/examples:ro
+      - n3-data:/data/n3
+    ports: ["8203:8000"]
+  n4:
+    <<: *node
+    command: ["--config", "/app/examples/docker.toml", "--node-id", "n4"]
+    volumes:
+      - ./examples:/app/examples:ro
+      - n4-data:/data/n4
+    ports: ["8204:8000"]
+  n5:
+    <<: *node
+    command: ["--config", "/app/examples/docker.toml", "--node-id", "n5"]
+    volumes:
+      - ./examples:/app/examples:ro
+      - n5-data:/data/n5
+    ports: ["8205:8000"]
+
+volumes:
+  n1-data:
+  n2-data:
+  n3-data:
+  n4-data:
+  n5-data:
